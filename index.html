@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site Temporariamente Bloqueado</title>
+    <title>Site Bloqueado</title>
     <style>
         * {
             margin: 0;
@@ -13,90 +13,143 @@
         }
 
         body {
-            background-color: #f4f6f8;
-            color: #333;
+            background-color: #0b0e14;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+            color: #e2e8f0;
             display: flex;
             align-items: center;
             justify-content: center;
             min-height: 100vh;
             padding: 20px;
+            overflow: hidden;
+        }
+
+        /* Vinheta suave para escurecer as bordas da grade */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, transparent 30%, #0b0e14 95%);
+            pointer-events: none;
+            z-index: 0;
         }
 
         .container {
-            background: #ffffff;
+            position: relative;
+            z-index: 1;
+            background: rgba(19, 24, 34, 0.92);
+            backdrop-filter: blur(8px);
             max-width: 520px;
             width: 100%;
             padding: 40px 30px;
             border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 4px solid #ef4444;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(239, 68, 68, 0.08);
             text-align: center;
-            border-top: 5px solid #e63946;
+            animation: cardEntrance 0.5s ease-out, shakeError 0.45s ease-in-out 0.4s;
         }
 
         .icon {
-            width: 70px;
-            height: 70px;
-            background-color: #fde8ea;
-            color: #e63946;
+            width: 72px;
+            height: 72px;
+            background-color: rgba(239, 68, 68, 0.12);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 20px;
+            margin: 0 auto 22px;
+            animation: pulseError 2s infinite;
         }
 
         .icon svg {
-            width: 36px;
-            height: 36px;
+            width: 34px;
+            height: 34px;
         }
 
         h1 {
             font-size: 24px;
-            color: #1d2d35;
+            color: #f8fafc;
             margin-bottom: 12px;
+            letter-spacing: -0.3px;
         }
 
         p {
             font-size: 15px;
             line-height: 1.6;
-            color: #5c6b73;
+            color: #94a3b8;
             margin-bottom: 25px;
         }
 
         .info-box {
-            background-color: #f8f9fa;
-            border: 1px solid #e9ecef;
+            background-color: rgba(15, 23, 42, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.07);
             border-radius: 8px;
             padding: 15px;
             margin-bottom: 25px;
             font-size: 14px;
-            color: #495057;
-        }
-
-        .info-box strong {
-            color: #1d2d35;
+            color: #cbd5e1;
         }
 
         .btn {
             display: inline-block;
-            background-color: #1d2d35;
+            background-color: #ef4444;
             color: #ffffff;
             text-decoration: none;
-            padding: 12px 24px;
+            padding: 12px 26px;
             border-radius: 6px;
             font-size: 15px;
             font-weight: 500;
-            transition: background-color 0.2s ease;
+            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
         }
 
         .btn:hover {
-            background-color: #324a56;
+            background-color: #dc2626;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
         }
 
         .footer {
-            margin-top: 25px;
+            margin-top: 26px;
             font-size: 12px;
-            color: #8d99ae;
+            color: #64748b;
+        }
+
+        /* Animações */
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-7px); }
+            40% { transform: translateX(7px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        @keyframes pulseError {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
+            }
+            70% {
+                box-shadow: 0 0 0 14px rgba(239, 68, 68, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
         }
     </style>
 </head>
@@ -119,7 +172,7 @@
         <a href="mailto:tailsgamerv@gmail.com" class="btn">Entrar em contato</a>
 
         <div class="footer">
-            &copy; FoxOS 2026 - Todos os direitos reservados
+            &copy; FoxOS Server 2026 - Todos os direitos reservados
         </div>
     </div>
 
