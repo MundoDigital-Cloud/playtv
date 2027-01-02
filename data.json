@@ -3,8 +3,8 @@
     "senha": "kalleb7e",
     "nome": "Mundo Digital",
     "badge": "Acesso Rápido",
-    "logo": "arquivos/Logo.png",
-    "fundo": "arquivos/fundo.png"
+    "logo": "./arquivos/Logo.png",
+    "fundo": "./arquivos/fundo.png"
   },
   "categorias": [
     {
@@ -35,7 +35,7 @@
       "nome": "KVIPTV",
       "desc": "Atalho",
       "url": "https://sigma2.knetviptv.shop/#/dashboard",
-      "logo": "arquivos/KvipNet.jpeg",
+      "logo": "./arquivos/KvipNet.jpeg",
       "favorito": true
     },
     {
@@ -44,7 +44,7 @@
       "nome": "IMPERIO TV",
       "desc": "Atalho",
       "url": "https://imperiotv.sbs/#/sign-in?redirect=/dashboard",
-      "logo": "arquivos/iMPEIRO.png",
+      "logo": "./arquivos/iMPEIRO.png",
       "favorito": false
     },
     {
@@ -53,7 +53,7 @@
       "nome": "RYZEEN",
       "desc": "Atalho",
       "url": "https://ryzeen.sigma.vin/#/dashboard",
-      "logo": "arquivos/ryzeen.png",
+      "logo": "./arquivos/ryzeen.png",
       "favorito": true
     },
     {
@@ -62,7 +62,7 @@
       "nome": "P2PRIMETV",
       "desc": "Atalho",
       "url": "https://equipep2primetv13.sbs/#/dashboard",
-      "logo": "arquivos/PRIME.jpeg",
+      "logo": "./arquivos/PRIME.jpeg",
       "favorito": true
     },
     {
@@ -71,7 +71,7 @@
       "nome": "P2 CINE",
       "desc": "Atalho",
       "url": "https://daily3.news/login/",
-      "logo": "arquivos/p2cine.png",
+      "logo": "./arquivos/p2cine.png",
       "favorito": true
     },
     {
@@ -80,7 +80,7 @@
       "nome": "GESTOR DE CLIENTES",
       "desc": "Atalho",
       "url": "https://painel.gerenciaclientes.com.br/",
-      "logo": "arquivos/gestor.webp",
+      "logo": "./arquivos/gestor.webp",
       "favorito": false
     },
     {
@@ -116,7 +116,7 @@
       "nome": "Google Flow",
       "desc": "Gerar vídeos e Gerar imagens",
       "url": "https://flow.google.com/",
-      "logo": "arquivos/FLow.webp",
+      "logo": "./arquivos/FLow.webp",
       "favorito": false
     },
     {
@@ -125,7 +125,7 @@
       "nome": "BitSafira",
       "desc": "Atalho",
       "url": "https://app.bitsafira.com.br/",
-      "logo": "arquivos/BitSafira.png",
+      "logo": "./arquivos/BitSafira.png",
       "favorito": true
     },
     {
@@ -152,7 +152,7 @@
       "nome": "Cap Player",
       "desc": "Atalho",
       "url": "https://pt.capplayer.com/mylist",
-      "logo": "arquivos/cap.jpeg",
+      "logo": "./arquivos/cap.jpeg",
       "favorito": false
     },
     {
@@ -179,7 +179,7 @@
       "nome": "Easy Player",
       "desc": "Atalho",
       "url": "https://easyplayer.io/#/upload-playlist",
-      "logo": "arquivos/easy.jpeg",
+      "logo": "./arquivos/easy.jpeg",
       "favorito": false
     },
     {
@@ -205,11 +205,20 @@
       "categoriaId": "cat_1792542038248",
       "nome": "Google Keep",
       "desc": "Notas Do Google",
-      "url": "https://keep.google.com/#home",
+      "url": "https://keep.google.com/",
+      "logo": "",
+      "favorito": false
+    },
+    {
+      "id": 1798892900791,
+      "categoriaId": "cat_1792344489898",
+      "nome": "Claude",
+      "desc": "Inteligencia Artifical",
+      "url": "https://claude.ai",
       "logo": "",
       "favorito": false
     }
   ],
   "versao": "2.0",
-  "dataExportacao": "2026-10-21T16:03:31.997Z"
+  "dataExportacao": "2027-01-02T12:31:17.026Z"
 }
