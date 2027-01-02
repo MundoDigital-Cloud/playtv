@@ -1,180 +1,1196 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site Bloqueado</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport">
+  <title id="page-title">Mundo Digital - Acesso Rápido 2.0</title>
+  <meta content="#050814" name="theme-color">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #050814;
+      --surface: rgba(11, 18, 36, 0.72);
+      --surface-strong: rgba(13, 21, 42, 0.92);
+      --surface-hover: rgba(22, 34, 64, 0.85);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-hover: rgba(56, 189, 248, 0.45);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-glow: rgba(56, 189, 248, 0.25);
+      --accent: #6366f1;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --gold: #facc15;
+      --radius: 16px;
+      --radius-sm: 10px;
+    }
 
-        body {
-            background-color: #0b0e14;
-            background-image: 
-                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 32px 32px;
-            color: #e2e8f0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            padding: 20px;
-            overflow: hidden;
-        }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
 
-        /* Vinheta suave para escurecer as bordas da grade */
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at center, transparent 30%, #0b0e14 95%);
-            pointer-events: none;
-            z-index: 0;
-        }
+    body {
+      background-color: var(--bg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
 
-        .container {
-            position: relative;
-            z-index: 1;
-            background: rgba(19, 24, 34, 0.92);
-            backdrop-filter: blur(8px);
-            max-width: 520px;
-            width: 100%;
-            padding: 40px 30px;
-            border-radius: 12px;
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-top: 4px solid #ef4444;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(239, 68, 68, 0.08);
-            text-align: center;
-            animation: cardEntrance 0.5s ease-out, shakeError 0.45s ease-in-out 0.4s;
-        }
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.22); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.4); }
 
-        .icon {
-            width: 72px;
-            height: 72px;
-            background-color: rgba(239, 68, 68, 0.12);
-            color: #ef4444;
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 22px;
-            animation: pulseError 2s infinite;
-        }
+    /* ===== Tela de Bloqueio ===== */
+    #lock-screen {
+      position: fixed; inset: 0;
+      background-color: var(--bg);
+      background-size: cover;
+      background-position: center;
+      display: flex; align-items: center; justify-content: center;
+      z-index: 99999; padding: 20px;
+    }
+    .lock-card {
+      background: rgba(11, 18, 36, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      padding: 36px 28px; border-radius: 24px;
+      width: 100%; max-width: 380px; text-align: center;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255,255,255,0.04) inset;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      animation: fadeUp 0.35s ease;
+    }
+    .lock-logo {
+      max-width: 150px; max-height: 84px; object-fit: contain;
+      margin-bottom: 18px; filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45));
+    }
+    .lock-card h2 { font-size: 21px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 6px; }
+    .lock-card p { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; }
+    .lock-input-wrap { position: relative; margin-bottom: 14px; }
+    .lock-input {
+      width: 100%; padding: 14px 16px;
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid var(--border); border-radius: 12px;
+      color: #fff; font-size: 15px; outline: none; text-align: center;
+      letter-spacing: 0.08em; transition: 0.2s;
+    }
+    .lock-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .lock-btn {
+      width: 100%; padding: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff; border: none; border-radius: 12px;
+      font-weight: 700; font-size: 15px; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 20px -6px rgba(56, 189, 248, 0.45);
+    }
+    .lock-btn:hover { transform: translateY(-1px); box-shadow: 0 12px 24px -6px rgba(56, 189, 248, 0.55); }
+    .lock-btn:active { transform: translateY(0); }
+    .lock-err { color: var(--danger); font-size: 13px; margin-top: 12px; display: none; font-weight: 600; }
 
-        .icon svg {
-            width: 34px;
-            height: 34px;
-        }
+    /* ===== App Container ===== */
+    #app-container { display: none; flex-direction: column; flex: 1; }
 
-        h1 {
-            font-size: 24px;
-            color: #f8fafc;
-            margin-bottom: 12px;
-            letter-spacing: -0.3px;
-        }
+    header {
+      background: rgba(8, 13, 28, 0.78);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; flex-direction: column; gap: 12px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .header-inner {
+      max-width: 1280px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .header-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .header-logo { height: 38px; width: auto; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.4)); }
+    .brand-text { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand span {
+      font-size: 11px; font-weight: 600;
+      background: linear-gradient(135deg, rgba(56,189,248,0.18), rgba(99,102,241,0.18));
+      border: 1px solid rgba(56,189,248,0.28);
+      color: var(--primary); padding: 3px 9px; border-radius: 99px;
+    }
 
-        p {
-            font-size: 15px;
-            line-height: 1.6;
-            color: #94a3b8;
-            margin-bottom: 25px;
-        }
+    .header-actions { display: flex; gap: 8px; align-items: center; width: 100%; }
 
-        .info-box {
-            background-color: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.07);
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 25px;
-            font-size: 14px;
-            color: #cbd5e1;
-        }
+    .search-box { position: relative; display: flex; align-items: center; flex: 1; }
+    .search-box i { position: absolute; left: 13px; color: var(--text-muted); font-size: 13px; pointer-events: none; }
+    .search-input {
+      padding: 10px 38px 10px 36px;
+      background: rgba(5, 8, 20, 0.55);
+      border: 1px solid var(--border); border-radius: 10px;
+      color: #fff; font-size: 14px; outline: none; width: 100%;
+      transition: all 0.2s;
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      background: rgba(5, 8, 20, 0.85);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .search-kbd {
+      position: absolute; right: 10px;
+      font-size: 10px; font-weight: 600; color: var(--text-muted);
+      border: 1px solid var(--border); border-radius: 5px;
+      padding: 2px 6px; background: rgba(255,255,255,0.04);
+      display: none;
+    }
 
-        .btn {
-            display: inline-block;
-            background-color: #ef4444;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 12px 26px;
-            border-radius: 6px;
-            font-size: 15px;
-            font-weight: 500;
-            transition: background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-        }
+    .action-buttons-group { display: flex; gap: 6px; }
 
-        .btn:hover {
-            background-color: #dc2626;
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.35);
-        }
+    .btn-action, .btn-secondary-action {
+      padding: 0 13px; border-radius: 10px; font-weight: 600; font-size: 13px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      gap: 7px; transition: all 0.18s; white-space: nowrap; height: 40px;
+    }
+    .btn-action {
+      background: linear-gradient(135deg, var(--primary), #0ea5e9);
+      color: #04101d; border: none;
+      box-shadow: 0 4px 14px -4px rgba(56, 189, 248, 0.5);
+    }
+    .btn-action:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-secondary-action {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text); border: 1px solid var(--border);
+    }
+    .btn-secondary-action:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255,255,255,0.22); }
+    .btn-secondary-action.active-sort {
+      border-color: rgba(56,189,248,0.5); color: var(--primary);
+      background: rgba(56,189,248,0.1);
+    }
 
-        .footer {
-            margin-top: 26px;
-            font-size: 12px;
-            color: #64748b;
-        }
+    /* ===== Área Principal ===== */
+    main {
+      flex: 1; max-width: 1280px; width: 100%;
+      margin: 0 auto; padding: 18px 14px 40px;
+    }
 
-        /* Animações */
-        @keyframes cardEntrance {
-            from {
-                opacity: 0;
-                transform: translateY(15px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+    /* Barra de Status + Filtros Rápidos */
+    .toolbar-row {
+      display: flex; flex-direction: column; gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stats-strip {
+      display: flex; gap: 10px; flex-wrap: wrap;
+    }
+    .stat-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      background: var(--surface); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 99px;
+      font-size: 12px; color: var(--text-muted);
+      backdrop-filter: blur(12px);
+    }
+    .stat-pill strong { color: var(--text); font-weight: 700; }
+    .stat-pill i { color: var(--primary); font-size: 11px; }
+    .stat-pill.fav i { color: var(--gold); }
 
-        @keyframes shakeError {
-            0%, 100% { transform: translateX(0); }
-            20% { transform: translateX(-7px); }
-            40% { transform: translateX(7px); }
-            60% { transform: translateX(-4px); }
-            80% { transform: translateX(4px); }
-        }
+    .cat-filter-bar {
+      display: flex; gap: 8px; overflow-x: auto;
+      padding-bottom: 4px; scrollbar-width: none;
+    }
+    .cat-filter-bar::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text-muted); padding: 7px 14px; border-radius: 99px;
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: 0.18s;
+      backdrop-filter: blur(10px);
+    }
+    .filter-chip:hover { color: var(--text); border-color: rgba(255,255,255,0.22); }
+    .filter-chip.active {
+      background: rgba(56,189,248,0.16);
+      border-color: rgba(56,189,248,0.55);
+      color: var(--primary);
+    }
 
-        @keyframes pulseError {
-            0% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45);
-            }
-            70% {
-                box-shadow: 0 0 0 14px rgba(239, 68, 68, 0);
-            }
-            100% {
-                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
-            }
-        }
-    </style>
+    /* ===== Grupos de Categorias ===== */
+    .category-group {
+      margin-bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: fadeUp 0.25s ease;
+    }
+    .category-group.fav-group {
+      border-color: rgba(250, 204, 21, 0.28);
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.05), rgba(11, 18, 36, 0.72));
+    }
+    .category-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .category-title {
+      font-size: 15px; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: 9px;
+    }
+    .category-title i { color: var(--primary); }
+    .fav-group .category-title i { color: var(--gold); }
+    .cat-count {
+      font-size: 11px; font-weight: 600; color: var(--text-muted);
+      background: rgba(255,255,255,0.06); padding: 2px 8px; border-radius: 99px;
+    }
+    .cat-actions { display: flex; gap: 4px; }
+    .btn-cat-tool {
+      background: transparent; border: none; color: var(--text-muted);
+      font-size: 12px; font-weight: 500; cursor: pointer;
+      padding: 6px 10px; border-radius: 8px; transition: 0.18s;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-cat-tool:hover { color: var(--text); background: rgba(255,255,255,0.07); }
+    .btn-cat-tool.del:hover { color: var(--danger); background: rgba(244,63,94,0.1); }
+
+    /* ===== Cartões de Painel ===== */
+    .grid-cards {
+      display: grid; grid-template-columns: 1fr; gap: 12px;
+    }
+    .panel-card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex; flex-direction: column; gap: 14px;
+      position: relative; transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      box-shadow: 0 4px 16px -8px rgba(0,0,0,0.45);
+    }
+    .panel-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-3px);
+      background: var(--surface-hover);
+      box-shadow: 0 14px 28px -12px rgba(0,0,0,0.65), 0 0 0 1px rgba(56,189,248,0.12) inset;
+    }
+    .panel-header { display: flex; align-items: center; gap: 12px; }
+
+    .panel-icon-box {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0;
+    }
+    .panel-icon-box img { width: 100%; height: 100%; object-fit: cover; }
+    .panel-icon-box i { font-size: 20px; color: var(--primary); }
+
+    .panel-info { flex: 1; overflow: hidden; min-width: 0; }
+    .panel-name {
+      font-size: 15px; font-weight: 700; color: var(--text);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      letter-spacing: -0.01em;
+    }
+    .panel-desc {
+      font-size: 12px; color: var(--text-muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .panel-ctrls { display: flex; gap: 2px; align-items: center; }
+    .btn-card-ctrl {
+      background: transparent; border: none; color: #64748b;
+      cursor: pointer; width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 8px; font-size: 13px; transition: 0.16s;
+    }
+    .btn-card-ctrl:hover { color: var(--text); background: rgba(255,255,255,0.08); }
+    .btn-card-ctrl.fav-btn.is-fav { color: var(--gold); }
+    .btn-card-ctrl.del:hover { color: var(--danger); background: rgba(244,63,94,0.12); }
+
+    .panel-links { display: flex; gap: 8px; }
+    .btn-open {
+      flex: 1; text-align: center;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      color: var(--primary); text-decoration: none;
+      padding: 10px 12px; border-radius: 10px;
+      font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 7px;
+      transition: all 0.18s;
+    }
+    .btn-open:hover {
+      background: var(--primary); color: #04101d;
+      border-color: var(--primary);
+    }
+    .btn-copy {
+      width: 40px; flex-shrink: 0;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted); border-radius: 10px;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      font-size: 13px; transition: 0.18s;
+    }
+    .btn-copy:hover { color: var(--text); background: rgba(255,255,255,0.12); }
+
+    /* ===== Modais ===== */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center;
+      z-index: 10000; padding: 14px;
+    }
+    .modal {
+      background: rgba(11, 18, 36, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 24px; border-radius: 20px;
+      width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 30px 60px -12px rgba(0,0,0,0.8);
+      animation: fadeUp 0.2s ease;
+    }
+    .modal-head {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 18px;
+    }
+    .modal h3 { font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .modal-close {
+      background: rgba(255,255,255,0.06); border: none; color: var(--text-muted);
+      width: 32px; height: 32px; border-radius: 8px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; transition: 0.15s;
+    }
+    .modal-close:hover { color: #fff; background: rgba(255,255,255,0.14); }
+
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 5px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 11px 13px;
+      background: rgba(5, 8, 20, 0.65);
+      border: 1px solid var(--border); border-radius: 10px;
+      color: #fff; font-size: 14px; outline: none; transition: 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+    .btn-secondary {
+      background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+      color: #fff; padding: 0 16px; height: 40px;
+      border-radius: 10px; cursor: pointer; font-size: 13px; font-weight: 600;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+
+    .config-section-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--primary); margin: 18px 0 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.07); padding-bottom: 5px;
+    }
+    .backup-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+
+    /* ===== Toast ===== */
+    #toast-container {
+      position: fixed; bottom: 20px; right: 20px; left: 20px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 20000; pointer-events: none;
+    }
+    .toast {
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #fff; padding: 11px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; gap: 9px;
+      box-shadow: 0 14px 30px -8px rgba(0,0,0,0.7);
+      backdrop-filter: blur(12px);
+      animation: fadeUp 0.2s ease;
+    }
+    .toast.success { border-color: rgba(16, 185, 129, 0.45); }
+    .toast.success i { color: var(--success); }
+    .toast.error { border-color: rgba(244, 63, 94, 0.5); }
+    .toast.error i { color: var(--danger); }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center; padding: 56px 20px;
+      background: var(--surface); border: 1px dashed var(--border);
+      border-radius: 20px; color: var(--text-muted);
+    }
+    .empty-state i { font-size: 32px; margin-bottom: 12px; opacity: 0.45; display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Desktop / Tablet ===== */
+    @media (min-width: 768px) {
+      header { padding: 12px 24px; }
+      .header-inner { flex-direction: row; justify-content: space-between; align-items: center; }
+      .header-actions { width: auto; }
+      .search-box { width: 250px; }
+      .search-kbd { display: inline-block; }
+      .toolbar-row { flex-direction: row; justify-content: space-between; align-items: center; }
+      .grid-cards { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+      main { padding: 24px 20px 48px; }
+      .btn-text { display: inline !important; }
+      #toast-container { left: auto; align-items: flex-end; }
+    }
+
+    @media (max-width: 767px) {
+      .btn-text { display: none; }
+      .btn-action, .btn-secondary-action { padding: 0; width: 40px; }
+      .btn-cat-tool .cat-btn-label { display: none; }
+    }
+  </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="icon">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-            </svg>
+  <!-- Tela de Bloqueio -->
+  <div id="lock-screen">
+    <div class="lock-card">
+      <img id="lock-logo-img" src="./arquivos/Logo.png" alt="Logo" class="lock-logo" onerror="this.style.display='none'">
+      <h2 id="lock-brand-name">Acesso Restrito</h2>
+      <p>Introduza a senha para abrir o painel</p>
+      <form id="form-auth">
+        <div class="lock-input-wrap">
+          <input type="password" id="pass" class="lock-input" placeholder="••••••" autofocus required>
         </div>
-
-        <h1>Acesso Temporariamente Bloqueado</h1>
-        <p>Este site está indisponível no momento por motivos administrativos ou de manutenção. Pedimos desculpas pelo transtorno.</p>
-
-        <div class="info-box">
-            Se você é o administrador deste domínio, entre em contato com o suporte técnico para regularizar o acesso.
-        </div>
-
-        <a href="mailto:tailsgamerv@gmail.com" class="btn">Entrar em contato</a>
-
-        <div class="footer">
-            &copy; FoxOS Server 2026 - Todos os direitos reservados
-        </div>
+        <button type="submit" class="lock-btn"><i class="fa-solid fa-lock-open"></i> Entrar</button>
+        <div id="lock-err" class="lock-err">Senha incorreta!</div>
+      </form>
     </div>
+  </div>
 
+  <!-- Painel Principal -->
+  <div id="app-container">
+    <header>
+      <div class="header-inner">
+        <div class="header-top">
+          <div class="brand">
+            <img id="header-logo-img" src="./arquivos/Logo.png" alt="Logo" class="header-logo" onerror="this.style.display='none'">
+            <div class="brand-text">
+              <h1 id="header-brand-title">Mundo Digital</h1>
+              <span id="header-brand-badge">Acesso Rápido</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="input-pesquisa" class="search-input" placeholder="Pesquisar painel..." oninput="filtrarPaineis()">
+            <span class="search-kbd">/</span>
+          </div>
+          <div class="action-buttons-group">
+            <button id="btn-ordem" class="btn-secondary-action" onclick="alternarOrdem()" title="Ordem alfabética">
+              <i class="fa-solid fa-arrow-down-short-wide"></i> <span id="lbl-ordem" class="btn-text">Padrão</span>
+            </button>
+            <button class="btn-secondary-action" onclick="abrirModalNovaCategoria()" title="Nova Categoria">
+              <i class="fa-solid fa-folder-plus"></i> <span class="btn-text">Categoria</span>
+            </button>
+            <button class="btn-action" onclick="abrirModalNovoPainel()" title="Novo Painel">
+              <i class="fa-solid fa-plus"></i> <span class="btn-text">Painel</span>
+            </button>
+            <button class="btn-secondary-action" onclick="abrirModalConfig()" title="Configurações e Backup">
+              <i class="fa-solid fa-gear"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="toolbar-row">
+        <div class="stats-strip" id="stats-strip"></div>
+        <div class="cat-filter-bar" id="cat-filter-bar"></div>
+      </div>
+      <div id="main-content"></div>
+    </main>
+  </div>
+
+  <div id="toast-container"></div>
+  <input type="file" id="file-import" accept=".json,.txt" style="display:none;" onchange="processarArquivoImportado(event)">
+
+  <!-- Modal: Configurações & Backup -->
+  <div class="modal-overlay" id="modal-config" onclick="fecharSeClicarFora(event, 'modal-config')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3><i class="fa-solid fa-gear" style="color:var(--primary)"></i> Configurações</h3>
+        <button type="button" class="modal-close" onclick="fecharModal('modal-config')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="salvarConfiguracoes(event)">
+        <div class="config-section-title">Identidade Visual</div>
+        <div class="form-group">
+          <label>Nome da Empresa</label>
+          <input type="text" id="cfg-nome" required>
+        </div>
+        <div class="form-group">
+          <label>Etiqueta do Cabeçalho</label>
+          <input type="text" id="cfg-badge" required>
+        </div>
+        <div class="form-group">
+          <label>Caminho da Logo</label>
+          <input type="text" id="cfg-logo" placeholder="./arquivos/Logo.png">
+        </div>
+        <div class="form-group">
+          <label>Caminho do Fundo</label>
+          <input type="text" id="cfg-fundo" placeholder="./arquivos/fundo.png">
+        </div>
+
+        <div class="config-section-title">Segurança</div>
+        <div class="form-group">
+          <label>Senha de Acesso</label>
+          <input type="password" id="cfg-senha" required>
+        </div>
+
+        <div class="config-section-title">Sincronização & Backup</div>
+        <button type="button" class="btn-action" onclick="forcarSincronizacaoRemota()" style="width:100%; justify-content:center; margin-bottom:10px;">
+          <i class="fa-solid fa-arrows-rotate"></i> Forçar Sincronização do data.json
+        </button>
+        <div class="backup-buttons">
+          <button type="button" class="btn-secondary-action" onclick="exportarBackup()" style="width:100%; justify-content:center;">
+            <i class="fa-solid fa-download"></i> Exportar JSON
+          </button>
+          <button type="button" class="btn-secondary-action" onclick="document.getElementById('file-import').click()" style="width:100%; justify-content:center;">
+            <i class="fa-solid fa-upload"></i> Importar JSON
+          </button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="fecharModal('modal-config')">Cancelar</button>
+          <button type="submit" class="btn-action">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Categoria -->
+  <div class="modal-overlay" id="modal-categoria" onclick="fecharSeClicarFora(event, 'modal-categoria')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="cat-modal-title">Criar Categoria</h3>
+        <button type="button" class="modal-close" onclick="fecharModal('modal-categoria')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="salvarCategoria(event)">
+        <input type="hidden" id="cat-edit-id">
+        <div class="form-group">
+          <label>Nome da Categoria</label>
+          <input type="text" id="cat-nome" placeholder="Ex: Painéis, Gestores, Apps..." required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="fecharModal('modal-categoria')">Cancelar</button>
+          <button type="submit" class="btn-action">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Painel -->
+  <div class="modal-overlay" id="modal-painel" onclick="fecharSeClicarFora(event, 'modal-painel')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="panel-modal-title">Adicionar Painel</h3>
+        <button type="button" class="modal-close" onclick="fecharModal('modal-painel')"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="salvarPainel(event)">
+        <input type="hidden" id="p-edit-id">
+        <div class="form-group">
+          <label>Categoria</label>
+          <select id="p-categoria" required></select>
+        </div>
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" id="p-nome" placeholder="Ex: KVIPTV" required>
+        </div>
+        <div class="form-group">
+          <label>Descrição</label>
+          <input type="text" id="p-desc" placeholder="Ex: Painel de revenda">
+        </div>
+        <div class="form-group">
+          <label>URL de Acesso</label>
+          <input type="url" id="p-url" placeholder="https://..." required>
+        </div>
+        <div class="form-group">
+          <label>Logo / Ícone (Ex: ./arquivos/KvipNet.jpeg ou fa-solid fa-tv)</label>
+          <input type="text" id="p-logo" placeholder="Deixe vazio para usar o favicon do site">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="fecharModal('modal-painel')">Cancelar</button>
+          <button type="submit" class="btn-action">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    let config = {
+      senha: "kalleb7e",
+      nome: "Mundo Digital",
+      badge: "Acesso Rápido",
+      logo: "./arquivos/Logo.png",
+      fundo: "./arquivos/fundo.png"
+    };
+
+    let modoOrdem = parseInt(localStorage.getItem('md_ordem_modo')) || 0;
+    let termoBusca = "";
+    let filtroCategoria = "all";
+    let categorias = [];
+    let paineis = [];
+
+    function toast(msg, tipo = "info") {
+      const wrap = document.getElementById('toast-container');
+      if (!wrap) return;
+      const el = document.createElement('div');
+      const icon = tipo === "success" ? "fa-circle-check" : tipo === "error" ? "fa-circle-exclamation" : "fa-circle-info";
+      el.className = `toast ${tipo}`;
+      el.innerHTML = `<i class="fa-solid ${icon}"></i><span>${msg}</span>`;
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(6px)';
+        el.style.transition = '0.2s';
+        setTimeout(() => el.remove(), 220);
+      }, 2600);
+    }
+
+    function normalizarCaminho(caminho) {
+      if (!caminho) return "";
+      let c = caminho.replace(/^(\/home\/pai\/Painel-Novo\/arquivos\/|\/home\/pai\/Imagens\/|\/arquivos\/)/, "arquivos/");
+      if (c.startsWith("arquivos/")) c = "./" + c;
+      return c;
+    }
+
+    async function buscarDataJson() {
+      const resposta = await fetch('./data.json?t=' + Date.now());
+      if (!resposta.ok) throw new Error("Não foi possível aceder ao data.json");
+      const dados = await resposta.json();
+
+      categorias = dados.categorias || [];
+      paineis = dados.paineis || [];
+      if (dados.config) config = { ...config, ...dados.config };
+
+      config.logo = normalizarCaminho(config.logo);
+      config.fundo = normalizarCaminho(config.fundo);
+      paineis.forEach(p => p.logo = normalizarCaminho(p.logo));
+
+      persistir();
+    }
+
+    async function forcarSincronizacaoRemota() {
+      try {
+        await buscarDataJson();
+        fecharModal('modal-config');
+        toast("Sincronizado com data.json!", "success");
+      } catch (e) {
+        toast("Erro ao sincronizar: " + e.message, "error");
+      }
+    }
+
+    async function inicializarDados() {
+      const dadosSalvos = localStorage.getItem('md_paineis_v4');
+      if (!dadosSalvos || JSON.parse(dadosSalvos).length <= 1) {
+        try {
+          await buscarDataJson();
+          return;
+        } catch (e) {
+          console.warn("data.json não encontrado localmente:", e);
+        }
+      }
+
+      if (localStorage.getItem('md_config')) config = JSON.parse(localStorage.getItem('md_config'));
+      if (localStorage.getItem('md_categorias')) categorias = JSON.parse(localStorage.getItem('md_categorias'));
+      if (localStorage.getItem('md_paineis_v4')) paineis = JSON.parse(localStorage.getItem('md_paineis_v4'));
+
+      config.logo = normalizarCaminho(config.logo);
+      config.fundo = normalizarCaminho(config.fundo);
+      paineis.forEach(p => p.logo = normalizarCaminho(p.logo));
+
+      aplicarEstilosConfig();
+      renderizarTudo();
+    }
+
+    function aplicarEstilosConfig() {
+      const pageTitle = document.getElementById('page-title');
+      const brandTitle = document.getElementById('header-brand-title');
+      const brandBadge = document.getElementById('header-brand-badge');
+      const lockBrand = document.getElementById('lock-brand-name');
+      if (pageTitle) pageTitle.innerText = `${config.nome} - ${config.badge}`;
+      if (brandTitle) brandTitle.innerText = config.nome;
+      if (brandBadge) brandBadge.innerText = config.badge;
+      if (lockBrand) lockBrand.innerText = config.nome;
+
+      const logoHeader = document.getElementById('header-logo-img');
+      const logoLock = document.getElementById('lock-logo-img');
+      if (logoHeader) logoHeader.src = config.logo;
+      if (logoLock) logoLock.src = config.logo;
+
+      const bgRule = `linear-gradient(rgba(5, 8, 20, 0.82), rgba(5, 8, 20, 0.9)), url('${config.fundo}')`;
+      document.body.style.backgroundImage = bgRule;
+      const lockScreen = document.getElementById('lock-screen');
+      if (lockScreen) lockScreen.style.backgroundImage = `linear-gradient(rgba(5, 8, 20, 0.8), rgba(5, 8, 20, 0.9)), url('${config.fundo}')`;
+    }
+
+    function persistir() {
+      localStorage.setItem('md_config', JSON.stringify(config));
+      localStorage.setItem('md_categorias', JSON.stringify(categorias));
+      localStorage.setItem('md_paineis_v4', JSON.stringify(paineis));
+      localStorage.setItem('md_ordem_modo', modoOrdem);
+      aplicarEstilosConfig();
+      renderizarTudo();
+    }
+
+    function autenticar(e) {
+      if (e) e.preventDefault();
+      const passEl = document.getElementById('pass');
+      const errEl = document.getElementById('lock-err');
+      const lockScreen = document.getElementById('lock-screen');
+      const appContainer = document.getElementById('app-container');
+
+      if (passEl && passEl.value === config.senha) {
+        if (lockScreen) lockScreen.style.display = 'none';
+        if (appContainer) appContainer.style.display = 'flex';
+        renderizarTudo();
+      } else {
+        if (errEl) errEl.style.display = 'block';
+        if (passEl) {
+          passEl.value = '';
+          passEl.focus();
+        }
+      }
+    }
+
+    function abrirModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'flex';
+      else console.warn(`Elemento #${id} não encontrado no DOM.`);
+    }
+    function fecharModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.style.display = 'none';
+    }
+    function fecharSeClicarFora(e, id) {
+      if (e.target && e.target.id === id) fecharModal(id);
+    }
+
+    function alternarOrdem() {
+      modoOrdem = (modoOrdem + 1) % 3;
+      persistir();
+    }
+
+    function filtrarPaineis() {
+      const searchEl = document.getElementById('input-pesquisa');
+      termoBusca = searchEl ? searchEl.value.toLowerCase().trim() : "";
+      renderizarTudo();
+    }
+
+    function selecionarFiltroCategoria(catId) {
+      filtroCategoria = catId;
+      renderizarTudo();
+    }
+
+    function copiarLink(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => toast("Link copiado!", "success")).catch(() => toast("Não foi possível copiar", "error"));
+      } else {
+        toast("Copie manualmente: " + url, "info");
+      }
+    }
+
+    function abrirModalConfig() {
+      document.getElementById('cfg-nome').value = config.nome;
+      document.getElementById('cfg-badge').value = config.badge;
+      document.getElementById('cfg-logo').value = config.logo;
+      document.getElementById('cfg-fundo').value = config.fundo;
+      document.getElementById('cfg-senha').value = config.senha;
+      abrirModal('modal-config');
+    }
+
+    function salvarConfiguracoes(e) {
+      e.preventDefault();
+      config.nome = document.getElementById('cfg-nome').value.trim();
+      config.badge = document.getElementById('cfg-badge').value.trim();
+      config.logo = normalizarCaminho(document.getElementById('cfg-logo').value.trim());
+      config.fundo = normalizarCaminho(document.getElementById('cfg-fundo').value.trim());
+      config.senha = document.getElementById('cfg-senha').value;
+
+      persistir();
+      fecharModal('modal-config');
+      toast("Configurações guardadas!", "success");
+    }
+
+    function exportarBackup() {
+      const backupData = {
+        config,
+        categorias,
+        paineis,
+        versao: "2.0",
+        dataExportacao: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(backupData, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `data.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      toast("Backup exportado (data.json)!", "success");
+    }
+
+    function processarArquivoImportado(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const dados = JSON.parse(e.target.result);
+          if (dados.categorias && dados.paineis) {
+            categorias = dados.categorias;
+            paineis = dados.paineis;
+            if (dados.config) config = { ...config, ...dados.config };
+
+            config.logo = normalizarCaminho(config.logo);
+            config.fundo = normalizarCaminho(config.fundo);
+            paineis.forEach(p => p.logo = normalizarCaminho(p.logo));
+
+            persistir();
+            fecharModal('modal-config');
+            toast("Dados importados com sucesso!", "success");
+          } else {
+            toast("Formato de ficheiro inválido!", "error");
+          }
+        } catch (err) {
+          toast("Erro ao ler ficheiro: " + err.message, "error");
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function abrirModalNovaCategoria() {
+      document.getElementById('cat-edit-id').value = '';
+      document.getElementById('cat-nome').value = '';
+      document.getElementById('cat-modal-title').innerText = "Criar Categoria";
+      abrirModal('modal-categoria');
+    }
+
+    function editarCategoria(catId) {
+      const cat = categorias.find(c => c.id === catId);
+      if (!cat) return;
+      document.getElementById('cat-edit-id').value = cat.id;
+      document.getElementById('cat-nome').value = cat.nome;
+      document.getElementById('cat-modal-title').innerText = "Editar Categoria";
+      abrirModal('modal-categoria');
+    }
+
+    function salvarCategoria(e) {
+      e.preventDefault();
+      const id = document.getElementById('cat-edit-id').value;
+      const nome = document.getElementById('cat-nome').value.trim();
+      if (!nome) return;
+
+      if (id) {
+        const cat = categorias.find(c => c.id === id);
+        if (cat) cat.nome = nome;
+        toast("Categoria atualizada!", "success");
+      } else {
+        categorias.push({ id: "cat_" + Date.now(), nome });
+        toast("Categoria criada!", "success");
+      }
+      persistir();
+      fecharModal('modal-categoria');
+      e.target.reset();
+    }
+
+    function removerCategoria(catId) {
+      if (confirm("Eliminar esta categoria e todos os seus atalhos?")) {
+        categorias = categorias.filter(c => c.id !== catId);
+        paineis = paineis.filter(p => p.categoriaId !== catId);
+        if (filtroCategoria === catId) filtroCategoria = "all";
+        persistir();
+        toast("Categoria removida", "info");
+      }
+    }
+
+    function preencherSelectCategorias(selectedId = '') {
+      const select = document.getElementById('p-categoria');
+      if (!select) return;
+      select.innerHTML = '';
+      categorias.forEach(cat => {
+        const sel = cat.id === selectedId ? 'selected' : '';
+        select.innerHTML += `<option value="${cat.id}" ${sel}>${cat.nome}</option>`;
+      });
+    }
+
+    function abrirModalNovoPainel() {
+      if (categorias.length === 0) {
+        toast("Crie primeiro uma categoria.", "error");
+        abrirModalNovaCategoria();
+        return;
+      }
+      document.getElementById('p-edit-id').value = '';
+      document.getElementById('p-nome').value = '';
+      document.getElementById('p-desc').value = '';
+      document.getElementById('p-url').value = '';
+      document.getElementById('p-logo').value = '';
+      document.getElementById('panel-modal-title').innerText = "Adicionar Painel";
+      preencherSelectCategorias(filtroCategoria !== "all" ? filtroCategoria : '');
+      abrirModal('modal-painel');
+    }
+
+    function editarPainel(id) {
+      const p = paineis.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('p-edit-id').value = p.id;
+      document.getElementById('p-nome').value = p.nome;
+      document.getElementById('p-desc').value = p.desc;
+      document.getElementById('p-url').value = p.url;
+      document.getElementById('p-logo').value = p.logo || '';
+      document.getElementById('panel-modal-title').innerText = "Editar Painel";
+      preencherSelectCategorias(p.categoriaId);
+      abrirModal('modal-painel');
+    }
+
+    function salvarPainel(e) {
+      e.preventDefault();
+      const id = document.getElementById('p-edit-id').value;
+      const categoriaId = document.getElementById('p-categoria').value;
+      const nome = document.getElementById('p-nome').value.trim();
+      const desc = document.getElementById('p-desc').value.trim() || "Atalho";
+      const url = document.getElementById('p-url').value.trim();
+      const logo = normalizarCaminho(document.getElementById('p-logo').value.trim());
+
+      if (id) {
+        const p = paineis.find(item => item.id === Number(id));
+        if (p) {
+          p.categoriaId = categoriaId;
+          p.nome = nome;
+          p.desc = desc;
+          p.url = url;
+          p.logo = logo;
+        }
+        toast("Painel atualizado!", "success");
+      } else {
+        paineis.push({ id: Date.now(), categoriaId, nome, desc, url, logo, favorito: false });
+        toast("Painel adicionado!", "success");
+      }
+      persistir();
+      fecharModal('modal-painel');
+      e.target.reset();
+    }
+
+    function removerPainel(id) {
+      if (confirm("Eliminar este painel?")) {
+        paineis = paineis.filter(p => p.id !== id);
+        persistir();
+        toast("Painel removido", "info");
+      }
+    }
+
+    function alternarFavorito(id) {
+      const p = paineis.find(item => item.id === id);
+      if (p) {
+        p.favorito = !p.favorito;
+        persistir();
+      }
+    }
+
+    function extrairDominio(url) {
+      try { return new URL(url).hostname; } catch { return ''; }
+    }
+
+    function renderizarIcone(p) {
+      if (p.logo) {
+        if (p.logo.startsWith('fa-') || p.logo.startsWith('fas ') || p.logo.startsWith('fa-solid') || p.logo.startsWith('fa-brands')) {
+          return `<i class="${p.logo}"></i>`;
+        }
+        return `<img src="${p.logo}" alt="Logo" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\\\'fa-solid fa-globe\\\'></i>';">`;
+      }
+      const dom = extrairDominio(p.url);
+      if (dom) {
+        return `<img src="https://www.google.com/s2/favicons?domain=${dom}&sz=64" alt="Icon" onerror="this.onerror=null; this.parentElement.innerHTML='<i class=\\\'fa-solid fa-tv\\\'></i>';">`;
+      }
+      return `<i class="fa-solid fa-tv"></i>`;
+    }
+
+    function gerarCardHTML(p) {
+      const favClass = p.favorito ? 'is-fav' : '';
+      const favIcon = p.favorito ? 'fa-solid fa-star' : 'fa-regular fa-star';
+      const safeUrl = p.url.replace(/'/g, "\\'");
+      return `
+        <div class="panel-card">
+          <div class="panel-header">
+            <div class="panel-icon-box">${renderizarIcone(p)}</div>
+            <div class="panel-info">
+              <div class="panel-name" title="${p.nome}">${p.nome}</div>
+              <div class="panel-desc" title="${p.desc}">${p.desc}</div>
+            </div>
+            <div class="panel-ctrls">
+              <button class="btn-card-ctrl fav-btn ${favClass}" onclick="alternarFavorito(${p.id})" title="Favorito"><i class="${favIcon}"></i></button>
+              <button class="btn-card-ctrl" onclick="editarPainel(${p.id})" title="Editar"><i class="fa-solid fa-pen"></i></button>
+              <button class="btn-card-ctrl del" onclick="removerPainel(${p.id})" title="Excluir"><i class="fa-solid fa-trash-can"></i></button>
+            </div>
+          </div>
+          <div class="panel-links">
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn-open">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Acessar
+            </a>
+            <button type="button" class="btn-copy" onclick="copiarLink('${safeUrl}')" title="Copiar link">
+              <i class="fa-regular fa-copy"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function ordenarLista(lista) {
+      if (modoOrdem === 1) return [...lista].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
+      if (modoOrdem === 2) return [...lista].sort((a, b) => b.nome.localeCompare(a.nome, 'pt-BR', { sensitivity: 'base' }));
+      return lista;
+    }
+
+    function renderizarToolbar() {
+      const stats = document.getElementById('stats-strip');
+      if (stats) {
+        const favCount = paineis.filter(p => p.favorito).length;
+        stats.innerHTML = `
+          <div class="stat-pill"><i class="fa-solid fa-grip"></i> <strong>${paineis.length}</strong> painéis</div>
+          <div class="stat-pill fav"><i class="fa-solid fa-star"></i> <strong>${favCount}</strong> favoritos</div>
+          <div class="stat-pill"><i class="fa-solid fa-folder"></i> <strong>${categorias.length}</strong> categorias</div>
+        `;
+      }
+
+      const bar = document.getElementById('cat-filter-bar');
+      if (bar) {
+        let html = `<button class="filter-chip ${filtroCategoria === 'all' ? 'active' : ''}" onclick="selecionarFiltroCategoria('all')">Todos</button>`;
+        categorias.forEach(c => {
+          html += `<button class="filter-chip ${filtroCategoria === c.id ? 'active' : ''}" onclick="selecionarFiltroCategoria('${c.id}')">${c.nome}</button>`;
+        });
+        bar.innerHTML = html;
+      }
+    }
+
+    function renderizarTudo() {
+      renderizarToolbar();
+
+      const btnOrdem = document.getElementById('btn-ordem');
+      if (btnOrdem) {
+        if (modoOrdem === 1) {
+          btnOrdem.classList.add('active-sort');
+          btnOrdem.innerHTML = '<i class="fa-solid fa-arrow-down-a-z"></i> <span id="lbl-ordem" class="btn-text">A-Z</span>';
+        } else if (modoOrdem === 2) {
+          btnOrdem.classList.add('active-sort');
+          btnOrdem.innerHTML = '<i class="fa-solid fa-arrow-down-z-a"></i> <span id="lbl-ordem" class="btn-text">Z-A</span>';
+        } else {
+          btnOrdem.classList.remove('active-sort');
+          btnOrdem.innerHTML = '<i class="fa-solid fa-arrow-down-short-wide"></i> <span id="lbl-ordem" class="btn-text">Padrão</span>';
+        }
+      }
+
+      const container = document.getElementById('main-content');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const paineisFiltrados = paineis.filter(p => {
+        if (!termoBusca) return true;
+        return p.nome.toLowerCase().includes(termoBusca) || (p.desc || '').toLowerCase().includes(termoBusca);
+      });
+
+      if (filtroCategoria === 'all') {
+        const favoritos = ordenarLista(paineisFiltrados.filter(p => p.favorito));
+        if (favoritos.length > 0) {
+          const favCards = favoritos.map(p => gerarCardHTML(p)).join('');
+          container.innerHTML += `
+            <div class="category-group fav-group">
+              <div class="category-header">
+                <div class="category-title">
+                  <i class="fa-solid fa-star"></i> Meus Favoritos
+                  <span class="cat-count">${favoritos.length}</span>
+                </div>
+              </div>
+              <div class="grid-cards">${favCards}</div>
+            </div>
+          `;
+        }
+      }
+
+      if (categorias.length === 0) {
+        container.innerHTML += `
+          <div class="empty-state">
+            <i class="fa-solid fa-folder-open"></i>
+            <p>Nenhuma categoria encontrada. Clique em <strong>Categoria</strong> acima para começar.</p>
+          </div>
+        `;
+        return;
+      }
+
+      let encontrouAlgum = filtroCategoria === 'all' && paineisFiltrados.some(p => p.favorito);
+      const catsVisiveis = filtroCategoria === 'all' ? categorias : categorias.filter(c => c.id === filtroCategoria);
+
+      catsVisiveis.forEach(cat => {
+        const itens = ordenarLista(paineisFiltrados.filter(p => p.categoriaId === cat.id));
+        if (termoBusca && itens.length === 0) return;
+
+        encontrouAlgum = true;
+        const cardsHtml = itens.length === 0
+          ? `<div style="grid-column: 1/-1; font-size: 13px; color: var(--text-muted);">Nenhum atalho cadastrado nesta categoria.</div>`
+          : itens.map(p => gerarCardHTML(p)).join('');
+
+        container.innerHTML += `
+          <div class="category-group">
+            <div class="category-header">
+              <div class="category-title">
+                <i class="fa-solid fa-folder-open"></i> ${cat.nome}
+                <span class="cat-count">${itens.length}</span>
+              </div>
+              <div class="cat-actions">
+                <button class="btn-cat-tool" onclick="editarCategoria('${cat.id}')" title="Renomear Categoria">
+                  <i class="fa-solid fa-pen"></i> <span class="cat-btn-label">Renomear</span>
+                </button>
+                <button class="btn-cat-tool del" onclick="removerCategoria('${cat.id}')" title="Excluir Categoria">
+                  <i class="fa-solid fa-trash-can"></i> <span class="cat-btn-label">Excluir</span>
+                </button>
+              </div>
+            </div>
+            <div class="grid-cards">${cardsHtml}</div>
+          </div>
+        `;
+      });
+
+      if (!encontrouAlgum && termoBusca) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <p>Nenhum painel encontrado para "<strong>${termoBusca}</strong>".</p>
+          </div>
+        `;
+      }
+    }
+
+    // Atalhos de teclado: "/" ou Ctrl+K foca a pesquisa; Esc fecha modais
+    document.addEventListener('keydown', (e) => {
+      const lock = document.getElementById('lock-screen');
+      if (lock && lock.style.display !== 'none') return;
+
+      if ((e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) {
+        e.preventDefault();
+        const search = document.getElementById('input-pesquisa');
+        if (search) search.focus();
+      } else if (e.key === 'Escape') {
+        ['modal-config', 'modal-categoria', 'modal-painel'].forEach(fecharModal);
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const authForm = document.getElementById('form-auth');
+      if (authForm) authForm.addEventListener('submit', autenticar);
+      inicializarDados();
+    });
+  </script>
 </body>
 </html>
