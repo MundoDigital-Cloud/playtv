@@ -52,7 +52,7 @@
       "categoriaId": "cat_1792343461983",
       "nome": "RYZEEN",
       "desc": "Atalho",
-      "url": "https://ryzeen.sigma.vin/#/dashboard",
+      "url": "https://r7gerencia.win/",
       "logo": "./arquivos/ryzeen.png",
       "favorito": true
     },
@@ -61,7 +61,7 @@
       "categoriaId": "cat_1792343461983",
       "nome": "P2PRIMETV",
       "desc": "Atalho",
-      "url": "https://equipep2primetv13.sbs/#/dashboard",
+      "url": "https://p2primetv13.sigma.st/#/dashboard",
       "logo": "./arquivos/PRIME.jpeg",
       "favorito": true
     },
@@ -70,7 +70,7 @@
       "categoriaId": "cat_1792343461983",
       "nome": "P2 CINE",
       "desc": "Atalho",
-      "url": "https://daily3.news/login/",
+      "url": "https://painelacesso1.com/",
       "logo": "./arquivos/p2cine.png",
       "favorito": true
     },
@@ -188,7 +188,7 @@
       "nome": "Quick Player",
       "desc": "Atalho",
       "url": "https://quickplayer.app/#/upload-playlist",
-      "logo": "",
+      "logo": "https://quickplayer.app/brands/quickplayer/logo.png",
       "favorito": false
     },
     {
@@ -205,20 +205,29 @@
       "categoriaId": "cat_1792542038248",
       "nome": "Google Keep",
       "desc": "Notas Do Google",
-      "url": "https://keep.google.com/",
+      "url": "https://keep.google.com/#home",
+      "logo": "https://www.gstatic.com/images/branding/productlogos/keep_2026/v2/web-48dp/logo_keep_2026_color_1x_web_48dp.png",
+      "favorito": false
+    },
+    {
+      "id": 1798895683652,
+      "categoriaId": "cat_1792343461983",
+      "nome": "Max Player",
+      "desc": "App De Streaming",
+      "url": "https://my.maxplayer.tv/",
       "logo": "",
       "favorito": false
     },
     {
-      "id": 1798892900791,
+      "id": 1798896779312,
       "categoriaId": "cat_1792344489898",
       "nome": "Claude",
-      "desc": "Inteligencia Artifical",
+      "desc": "Inteligencia Artificial Antropic",
       "url": "https://claude.ai",
       "logo": "",
       "favorito": false
     }
   ],
   "versao": "2.0",
-  "dataExportacao": "2027-01-02T12:31:17.026Z"
+  "dataExportacao": "2027-01-02T13:34:35.996Z"
 }
